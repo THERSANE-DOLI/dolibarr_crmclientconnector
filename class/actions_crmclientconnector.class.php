@@ -110,4 +110,54 @@ class ActionsCRMClientConnector extends CommonHookActions
 
 		return 0;
 	}
+
+	/**
+	 * Hook of inbox (context "inbox"): mailbox of an address unknown to inbox, for the reading of a mail by its
+	 * Message-ID by another module while the mailboxes are not in inbox yet
+	 *
+	 * @param	array<string,mixed>	$parameters	Parameters: mailbox (address, lower case)
+	 * @param	mixed				$object		Not used
+	 * @param	string				$action		Not used
+	 * @param	HookManager			$hookmanager	Hook manager
+	 * @return	int								1 when a mailbox is given (in $this->results['account']), else 0
+	 */
+	public function inboxResolveAccount($parameters, &$object, &$action, $hookmanager)
+	{
+		dol_include_once('/crmclientconnector/class/inboxbridge.class.php');
+		if (!CrmClientConnectorInboxBridge::inboxAvailable() || empty($parameters['mailbox'])) {
+			return 0;
+		}
+		$bridge = new CrmClientConnectorInboxBridge($this->db);
+		$account = $bridge->resolve(strtolower(trim((string) $parameters['mailbox'])));
+		if ($account === null) {
+			return 0;
+		}
+		$this->results = array('account' => $account);
+
+		return 1;
+	}
+
+	/**
+	 * Hook of inbox (context "inbox"): the email accounts of crmclientconnector offered to the import of inbox
+	 *
+	 * @param	array<string,mixed>	$parameters	Parameters
+	 * @param	mixed				$object		Not used
+	 * @param	string				$action		Not used
+	 * @param	HookManager			$hookmanager	Hook manager
+	 * @return	int								0 (other modules may declare sources too)
+	 */
+	public function inboxAccountImportSources($parameters, &$object, &$action, $hookmanager)
+	{
+		global $langs;
+
+		dol_include_once('/crmclientconnector/class/inboxbridge.class.php');
+		if (!CrmClientConnectorInboxBridge::inboxAvailable()) {
+			return 0;
+		}
+		$langs->load('crmclientconnector@crmclientconnector');
+		$bridge = new CrmClientConnectorInboxBridge($this->db);
+		$this->results = array('crmclientconnector' => array('label' => $langs->transnoentitiesnoconv('ModuleCRMClientConnectorName'), 'accounts' => $bridge->importRows()));
+
+		return 0;
+	}
 }

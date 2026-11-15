@@ -1,5 +1,15 @@
 # CHANGELOG CRMCLIENTCONNECTOR FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
+## 1.10.0
+
+- NEW: bridge to the module inbox (optional, used only when inbox is installed): the email accounts are given to
+  inbox through its hooks
+  - hook inboxResolveAccount: mailbox of an address unknown to inbox, so that the reading of a mail by its
+    Message-ID (quoteassist) keeps working while the mailboxes are not in inbox yet
+  - hook inboxAccountImportSources: the email accounts offered to the import of inbox (address, label, owner,
+    IMAP server, mode, login and password encrypted again by inbox); the accounts here are not changed
+  - hook context inbox: disable then enable the module to register it
+
 ## 1.9.0
 
 - NEW: API GET crmclientconnector/lookup?email=&domain= finds the thirdparty of an email sender in one call
