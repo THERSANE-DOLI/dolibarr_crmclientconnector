@@ -21,7 +21,12 @@
  * \brief   Hook overload for crmclientconnector.
  */
 
-require_once DOL_DOCUMENT_ROOT.'/core/class/commonhookactions.class.php';
+if (file_exists(DOL_DOCUMENT_ROOT.'/core/class/commonhookactions.class.php')) {
+	require_once DOL_DOCUMENT_ROOT.'/core/class/commonhookactions.class.php';
+} else {
+	// Dolibarr 18: the class does not exist yet
+	require_once __DIR__.'/../backport/core/class/commonhookactions.class.php';
+}
 
 /**
  * Class ActionsCRMClientConnector

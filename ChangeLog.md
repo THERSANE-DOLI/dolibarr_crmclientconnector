@@ -1,5 +1,10 @@
 # CHANGELOG CRMCLIENTCONNECTOR FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
+## 1.10.1
+
+- FIX: fatal error on every card with Dolibarr 18 (core/class/commonhookactions.class.php appeared in 19): class
+  given by backport/ when missing
+
 ## 1.10.0
 
 - NEW: bridge to the module inbox (optional, used only when inbox is installed): the email accounts are given to
